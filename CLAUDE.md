@@ -130,7 +130,7 @@ No hay. La versión generada por z.ai guardaba cada cotización en SQLite (Prism
 - Colores de marca vía clases Tailwind propias definidas en `globals.css` (`text-forest`, `bg-cream`, `text-gold-deep`, `font-display`…).
 - Datos estáticos centralizados en `catalog-data.ts`; nada de datos hardcodeados dentro de los componentes.
 - Imágenes con `next/image` (optimizador activo, requiere `sharp`).
-- `next.config.ts`: `typescript.ignoreBuildErrors: true` (el build ignora errores de tipos; hoy existen 12 en `quote-form.tsx` por el desajuste zod 4 ↔ `@hookform/resolvers` en campos con `.default()`, sin efecto en ejecución), `reactStrictMode: false`, `devIndicators: false`.
+- `next.config.ts`: `typescript.ignoreBuildErrors: true` (el build ignora errores de tipos; hoy `bunx tsc --noEmit` pasa sin errores. Evitar `.default()` en el schema zod de `quote-form.tsx`: con zod 4 + `@hookform/resolvers` rompe los tipos), `reactStrictMode: false`, `devIndicators: false`.
 - ESLint muy permisivo (ver `eslint.config.mjs`).
 
 ## Despliegue

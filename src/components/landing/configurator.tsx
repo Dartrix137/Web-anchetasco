@@ -19,7 +19,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { toast } from "sonner";
-import { FORMATS, PACKS, SPECIAL_PACKS, formatCOP, shortDeadline } from "@/lib/catalog-data";
+import {
+  FORMATS,
+  PACKS,
+  SHOW_SPECIAL_PACKS,
+  SPECIAL_PACKS,
+  formatCOP,
+  shortDeadline,
+} from "@/lib/catalog-data";
 import type { ComboFormat, PackOption } from "@/lib/catalog-data";
 import { useQuoteStore } from "@/lib/quote-store";
 
@@ -156,7 +163,8 @@ export function Configurator() {
                 ))}
               </div>
 
-              {/* Packs especiales */}
+              {/* Packs especiales (ocultos mientras SHOW_SPECIAL_PACKS sea false) */}
+              {SHOW_SPECIAL_PACKS && (
               <div className="mt-10">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -182,6 +190,7 @@ export function Configurator() {
                   ))}
                 </div>
               </div>
+              )}
             </div>
 
             {/* Paso 2: empaque */}

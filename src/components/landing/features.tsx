@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
-import { PERSONALIZATION_COST } from "@/lib/catalog-data";
 
 const FEATURE_BLOCKS = [
   {
@@ -28,7 +27,6 @@ const FEATURE_BLOCKS = [
       "No entregamos solamente una ancheta: entregamos una experiencia. Los productos se disfrutan en diciembre; el maletín permanece: útil, funcional y reutilizable para viajar, trabajar y organizar.",
     points: [
       "Maletines, morrales y empaques reutilizables",
-      `Personalización con logo: costo adicional de $${PERSONALIZATION_COST.toLocaleString("es-CO")} por unidad`,
       "Soluciones para colaboradores, clientes, proveedores, aliados y directivos",
     ],
   },

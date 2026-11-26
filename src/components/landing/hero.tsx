@@ -181,8 +181,7 @@ export function Hero() {
             className="mt-4 hidden max-w-xl text-base leading-relaxed text-cream/75 sm:block"
           >
             Combina productos navideños con maletines funcionales, elegantes y
-            reutilizables, personaliza con el logo de tu empresa y crea tu mejor
-            regalo.
+            reutilizables para crear tu mejor regalo.
           </motion.p>
 
           {/* En móvil, espacio libre para que se vean las imágenes del banner */}

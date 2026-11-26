@@ -12,8 +12,9 @@ export const WHATSAPP_NUMBER = "573123888573";
 export const WHATSAPP_FLOAT_MESSAGE =
   "Hola. Vengo de la web de Anchetas y me interesa cotizar una opción con ustedes.";
 
-// Costo adicional de personalización por unidad
-export const PERSONALIZATION_COST = 3500;
+// Packs especiales (sobre pedido) en el configurador: ocultos por ahora.
+// Los datos siguen en SPECIAL_PACKS; poner en true para volver a mostrarlos.
+export const SHOW_SPECIAL_PACKS = false;
 
 export interface CatalogProduct {
   id: string;
@@ -128,7 +129,6 @@ export const PRODUCTS: CatalogProduct[] = [
       "Maní Horneado Manitoba 40 gr",
     ],
     itemsCount: 9,
-    specialOrder: { deadline: "15 de noviembre de 2026", minUnits: 80 },
   },
   {
     id: "zagalillos",
@@ -243,7 +243,6 @@ export const PRODUCTS: CatalogProduct[] = [
       "Paliqueso Horneado 30 gr",
     ],
     itemsCount: 9,
-    specialOrder: { deadline: "15 de noviembre de 2026", minUnits: 80 },
   },
   {
     id: "pastorcitos",

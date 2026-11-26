@@ -13,7 +13,6 @@ import {
   MapPin,
   MessageCircle,
   Minus,
-  PenTool,
   Plus,
   ShoppingBag,
   Trash2,
@@ -24,7 +23,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
@@ -40,7 +38,6 @@ import { toast } from "sonner";
 import {
   CITY_SUGGESTIONS,
   COMPANY,
-  PERSONALIZATION_COST,
   WHATSAPP_NUMBER,
   formatCOP,
 } from "@/lib/catalog-data";
@@ -60,7 +57,6 @@ const baseSchema = z.object({
   whatsapp: z.string().min(7, "Ingresa tu número de WhatsApp"),
   cities: z.array(z.string().min(2, "Ciudad inválida")).min(1, "Agrega al menos una ciudad de entrega"),
   deliveryDate: z.string().min(1, "Selecciona la fecha requerida"),
-  personalization: z.boolean().default(false),
   estimatedQuantity: z
     .number({ message: "Ingresa una cantidad estimada" })
     .int("Debe ser un número entero")
@@ -118,7 +114,6 @@ export function QuoteForm() {
       whatsapp: "",
       cities: [],
       deliveryDate: "",
-      personalization: false,
       estimatedQuantity: undefined,
       budgetPerGift: "",
       notes: "",
@@ -151,8 +146,7 @@ export function QuoteForm() {
       `• Correo: ${values.email}`,
       `• WhatsApp: ${values.whatsapp}`,
       `• Ciudades de entrega: ${values.cities.join(", ")}`,
-      `• Fecha requerida: ${values.deliveryDate}`,
-      `• Personalización con logo: ${values.personalization ? "Sí" : "No"}`
+      `• Fecha requerida: ${values.deliveryDate}`
     );
 
     if (isAdviceMode) {
@@ -644,34 +638,6 @@ export function QuoteForm() {
                       </>
                     )}
 
-                    <FormField
-                      control={form.control}
-                      name="personalization"
-                      render={({ field }) => (
-                        <FormItem className="flex flex-col justify-end">
-                          <FormLabel className="flex items-center gap-1.5 text-forest">
-                            <PenTool className="h-3.5 w-3.5 text-gold-deep" aria-hidden />
-                            Personalización con logo
-                          </FormLabel>
-                          <div className="flex h-10 items-center space-x-3 rounded-md border border-forest/20 bg-cream/50 px-4">
-                            <FormControl>
-                              <Switch
-                                checked={field.value}
-                                onCheckedChange={field.onChange}
-                                aria-label="Personalización con logo de la empresa"
-                              />
-                            </FormControl>
-                            <span className="text-sm font-medium text-forest">
-                              {field.value ? "Sí, con logo" : "Sin personalizar"}
-                            </span>
-                          </div>
-                          <p className="text-[11px] text-muted-foreground">
-                            Costo adicional de ${PERSONALIZATION_COST.toLocaleString("es-CO")} por
-                            unidad
-                          </p>
-                        </FormItem>
-                      )}
-                    />
                   </div>
 
                   <FormField
@@ -685,7 +651,7 @@ export function QuoteForm() {
                             placeholder={
                               isAdviceMode
                                 ? "Dinos cuántos regalos necesitas y tu presupuesto por persona: nosotros te diseñamos la propuesta personalizada. También cambios de productos, preferencias, logística…"
-                                : "Cambios de productos, preferencias, personalización, logística de entrega…"
+                                : "Cambios de productos, preferencias, logística de entrega…"
                             }
                             className="min-h-24 resize-y border-forest/20 bg-cream/50 focus-visible:ring-gold"
                             {...field}

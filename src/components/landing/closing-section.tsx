@@ -47,7 +47,6 @@ const ADVANTAGES = [
 
 const EXPERIENCE_POINTS = [
   "Maletines, morrales y empaques reutilizables",
-  "Personalización",
   "Diferentes presupuestos",
   "Soluciones para diferente público: colaboradores, clientes, proveedores, aliados y directivos",
   "Pedidos de grandes volúmenes",
