@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Check, Clock, Minus, Package, Plus, Ruler, ShoppingCart } from "lucide-react";
+import { Ban, Check, Clock, Minus, Package, Plus, Ruler, ShoppingCart } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { formatCOP, shortDeadline } from "@/lib/catalog-data";
@@ -69,19 +69,26 @@ export function ProductCard({ product, onOpenDetail }: ProductCardProps) {
               alt={`Ancheta ${product.name} — ${product.format}`}
               fill
               sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 28vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className={`object-cover transition-transform duration-500 group-hover:scale-105 ${
+                product.soldOut ? "grayscale-[60%]" : ""
+              }`}
             />
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold px-4 py-1.5 text-xs font-bold text-forest-deep opacity-0 shadow-lg transition-opacity duration-300 group-hover:opacity-100">
             Ver detalle
           </span>
-          {product.specialOrder && (
+          {product.soldOut && (
+            <span className="absolute left-3 top-3 rounded-full bg-holly px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-cream shadow-md">
+              Agotado
+            </span>
+          )}
+          {product.specialOrder && !product.soldOut && (
             <span className="absolute left-3 top-3 rounded-full bg-holly/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-cream backdrop-blur-sm">
               Sobre pedido
             </span>
           )}
-          {product.price > 100000 && !product.specialOrder && (
+          {product.price > 100000 && !product.specialOrder && !product.soldOut && (
             <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-forest-deep">
               Premium
             </span>
@@ -153,7 +160,16 @@ export function ProductCard({ product, onOpenDetail }: ProductCardProps) {
 
           {/* Cantidad + Agregar / Stepper sincronizado */}
           <div className="mt-3">
-            {inCart ? (
+            {product.soldOut ? (
+              <button
+                type="button"
+                disabled
+                className="flex h-11 w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-full border border-forest/15 bg-cream px-3 text-sm font-bold text-forest/50"
+              >
+                <Ban className="h-4 w-4" aria-hidden />
+                Agotado
+              </button>
+            ) : inCart ? (
               <div
                 className="flex h-11 items-center justify-between rounded-full bg-forest px-1.5"
                 role="group"

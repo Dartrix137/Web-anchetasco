@@ -21,7 +21,10 @@ export function Catalog() {
 
   const filteredProducts = useMemo(() => {
     const range = PRICE_RANGES.find((r) => r.id === priceRange) ?? PRICE_RANGES[0];
-    return PRODUCTS.filter((p) => p.price >= range.min && p.price < range.max);
+    // Los agotados van al final; el resto conserva el orden de catalog-data.ts
+    return PRODUCTS.filter((p) => p.price >= range.min && p.price < range.max).sort(
+      (a, b) => Number(!!a.soldOut) - Number(!!b.soldOut)
+    );
   }, [priceRange]);
 
   return (

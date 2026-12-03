@@ -32,6 +32,8 @@ export interface CatalogProduct {
     deadline: string;
     minUnits: number;
   };
+  /** Agotado: se sigue mostrando en el catálogo, pero no se puede agregar a la cotización. */
+  soldOut?: boolean;
 }
 
 export interface ComboFormat {
@@ -41,6 +43,8 @@ export interface ComboFormat {
   dimensions: string;
   description: string;
   image: string;
+  /** Agotado: se muestra en el configurador, pero no se puede elegir. */
+  soldOut?: boolean;
 }
 
 export interface PackOption {
@@ -129,6 +133,7 @@ export const PRODUCTS: CatalogProduct[] = [
       "Maní Horneado Manitoba 40 gr",
     ],
     itemsCount: 9,
+    soldOut: true,
   },
   {
     id: "zagalillos",
@@ -153,6 +158,7 @@ export const PRODUCTS: CatalogProduct[] = [
       "Mayonesa La Constancia 120 gr",
     ],
     itemsCount: 11,
+    soldOut: true,
   },
   {
     id: "noche-buena",
@@ -243,6 +249,7 @@ export const PRODUCTS: CatalogProduct[] = [
       "Paliqueso Horneado 30 gr",
     ],
     itemsCount: 9,
+    soldOut: true,
   },
   {
     id: "pastorcitos",
@@ -334,6 +341,7 @@ export const FORMATS: ComboFormat[] = [
     dimensions: "23 × 21 × 14 cm",
     description: "Lonchera expandible práctica y compacta.",
     image: "/formats/formato_lonchera.png",
+    soldOut: true,
   },
   {
     id: "legacy",
@@ -342,6 +350,7 @@ export const FORMATS: ComboFormat[] = [
     dimensions: "31 × 14 × 40 cm",
     description: "Diseño clásico y atemporal que perdura.",
     image: "/formats/formato_legacy.png",
+    soldOut: true,
   },
   {
     id: "caja-navidena",

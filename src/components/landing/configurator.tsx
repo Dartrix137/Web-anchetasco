@@ -32,6 +32,11 @@ import { useQuoteStore } from "@/lib/quote-store";
 
 const MAX_COMBO_QUANTITY = 9999;
 
+// Empaques agotados al final; el resto conserva el orden de catalog-data.ts
+const SORTED_FORMATS = [...FORMATS].sort(
+  (a, b) => Number(!!a.soldOut) - Number(!!b.soldOut)
+);
+
 const shortName = (s: string) => s.replace(/\s*(×|x)?\s*\d+.*$/i, "").trim();
 
 const isMobileView = () =>
@@ -63,6 +68,7 @@ export function Configurator() {
   };
 
   const handleSelectFormat = (format: ComboFormat) => {
+    if (format.soldOut) return;
     setSelectedFormat(format);
     setJustAdded(false);
     if (isMobileView() && selectedPack) {
@@ -218,7 +224,7 @@ export function Configurator() {
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
-                {FORMATS.map((format) => (
+                {SORTED_FORMATS.map((format) => (
                   <FormatCard
                     key={format.id}
                     format={format}
@@ -539,11 +545,15 @@ function FormatCard({
     <button
       type="button"
       onClick={onSelect}
+      disabled={format.soldOut}
       aria-pressed={selected}
-      className={`group relative cursor-pointer overflow-hidden rounded-2xl border-2 text-left transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
-        selected
-          ? "border-gold shadow-xl shadow-gold/20"
-          : "border-cream/10 bg-forest-deep/40 hover:border-gold/50"
+      aria-label={format.soldOut ? `Empaque ${format.name} (agotado)` : undefined}
+      className={`group relative overflow-hidden rounded-2xl border-2 text-left transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+        format.soldOut
+          ? "cursor-not-allowed border-cream/10 bg-forest-deep/40 opacity-60"
+          : selected
+            ? "cursor-pointer border-gold shadow-xl shadow-gold/20"
+            : "cursor-pointer border-cream/10 bg-forest-deep/40 hover:border-gold/50"
       }`}
     >
       <div className="relative aspect-[3/4] w-full">
@@ -552,8 +562,15 @@ function FormatCard({
           alt={`Empaque ${format.name} — ${format.dimensions}`}
           fill
           sizes="(max-width: 640px) 46vw, (max-width: 1024px) 31vw, 22vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className={`object-cover transition-transform duration-500 ${
+            format.soldOut ? "grayscale" : "group-hover:scale-105"
+          }`}
         />
+        {format.soldOut && (
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-holly px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-cream shadow-md">
+            Agotado
+          </span>
+        )}
         {selected && (
           <span
             className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-gold shadow-lg"

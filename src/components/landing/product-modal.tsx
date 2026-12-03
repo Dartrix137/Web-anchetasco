@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
+  Ban,
   Check,
   Clock,
   GitCompareArrows,
@@ -171,10 +172,15 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
                   alt={`Ancheta ${product.name} — ${product.format}`}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
+                  className={`object-cover ${product.soldOut ? "grayscale-[60%]" : ""}`}
                 />
               </motion.div>
-              {product.specialOrder && (
+              {product.soldOut && (
+                <span className="absolute left-4 top-4 rounded-full bg-holly px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-cream shadow-md">
+                  Agotado
+                </span>
+              )}
+              {product.specialOrder && !product.soldOut && (
                 <span className="absolute left-4 top-4 rounded-full bg-holly/90 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-cream backdrop-blur-sm">
                   Sobre pedido
                 </span>
@@ -261,6 +267,16 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
               </div>
             </div>
 
+            {product.soldOut && (
+              <div className="mt-4 flex items-start gap-2 rounded-lg border border-holly/30 bg-holly/5 p-3">
+                <Ban className="mt-0.5 h-4 w-4 shrink-0 text-holly" aria-hidden />
+                <p className="text-xs leading-relaxed text-forest">
+                  <strong>Agotado:</strong> esta ancheta ya no está disponible para esta temporada.
+                  Te invitamos a ver las demás opciones del catálogo o a crear tu propia ancheta.
+                </p>
+              </div>
+            )}
+
             {product.specialOrder && (
               <div className="mt-4 flex items-start gap-2 rounded-lg border border-gold/40 bg-gold/10 p-3">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" aria-hidden />
@@ -291,7 +307,29 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
 
             {/* Acciones */}
             <div className="mt-auto space-y-3 pt-6">
-              {cartItem ? (
+              {product.soldOut ? (
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <Button
+                    disabled
+                    className="flex-1 border border-forest/15 bg-cream font-semibold text-forest/60 disabled:opacity-100"
+                  >
+                    <Ban className="mr-2 h-4 w-4" aria-hidden />
+                    Agotado
+                  </Button>
+                  <Button
+                    onClick={handleCompare}
+                    variant="outline"
+                    className={`flex-1 border-2 font-semibold transition-all ${
+                      inCompare
+                        ? "border-forest bg-forest/5 text-forest"
+                        : "border-forest/30 text-forest hover:border-forest hover:bg-forest hover:text-cream"
+                    }`}
+                  >
+                    <GitCompareArrows className="mr-2 h-4 w-4" aria-hidden />
+                    {inCompare ? "En comparación" : "Comparar"}
+                  </Button>
+                </div>
+              ) : cartItem ? (
                 <>
                   <div className="flex items-center justify-between gap-3 rounded-xl border border-forest/15 bg-cream/60 p-3">
                     <span className="text-xs font-bold uppercase tracking-wider text-forest/70">
