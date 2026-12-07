@@ -276,7 +276,7 @@ export const PRODUCTS: CatalogProduct[] = [
     id: "alborada",
     name: "Alborada",
     tagline: "Detalle navideño esencial, perfecto para grandes equipos.",
-    price: 18300,
+    price: 22900,
     category: "Caja",
     format: "Caja Navideña",
     dimensions: "Presentación en caja",

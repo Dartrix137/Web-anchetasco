@@ -9,7 +9,7 @@ const OPTIONS = [
     icon: LayoutGrid,
     title: "Seleccionar de las opciones sugeridas",
     description:
-      "Explora nuestro catálogo con combos listos para entregar: cajas, loncheras y maletines desde $18.300.",
+      "Explora nuestro catálogo con combos listos para entregar: cajas, loncheras y maletines desde $22.900.",
     cta: "Ver nuestro catálogo",
     href: "#catalogo",
     accent: "text-gold",

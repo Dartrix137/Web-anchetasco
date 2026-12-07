@@ -11,10 +11,10 @@ const FEATURE_BLOCKS = [
     eyebrow: "Opciones",
     title: "Diferentes opciones de regalo",
     description:
-      "Distintas presentaciones y contenidos para adaptarnos al presupuesto asignado por colaborador: desde cajas navideñas esenciales desde $18.300 hasta maletines premium con productos importados.",
+      "Distintas presentaciones y contenidos para adaptarnos al presupuesto asignado por colaborador: desde cajas navideñas esenciales desde $22.900 hasta maletines premium con productos importados.",
     points: [
       "Cajas, loncheras y maletines ejecutivos",
-      "Combos desde $18.300 hasta línea premium",
+      "Combos desde $22.900 hasta línea premium",
       "Nos adaptamos al presupuesto de tu empresa",
     ],
   },

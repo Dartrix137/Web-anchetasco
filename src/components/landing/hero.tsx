@@ -198,7 +198,7 @@ export function Hero() {
             <span className="text-sm font-bold tracking-wide text-cream sm:text-base">
               Anchetas desde{" "}
               <span className="text-lg font-extrabold text-gold-light sm:text-xl">
-                $18.300
+                $22.900
               </span>
               <span className="ml-1 font-medium text-cream/85">
                 {" "}
