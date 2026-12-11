@@ -208,6 +208,7 @@ export const PRODUCTS: CatalogProduct[] = [
       "Maní Horneado Manitoba 40 gr",
     ],
     itemsCount: 9,
+    soldOut: true,
   },
   {
     id: "natividad",
