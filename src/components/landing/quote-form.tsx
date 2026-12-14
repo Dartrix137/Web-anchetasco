@@ -281,7 +281,7 @@ export function QuoteForm() {
                     >
                       catálogo
                     </a>{" "}
-                    o crea tu propia ancheta.
+                    o elige tu maletín.
                   </p>
                 </div>
               ) : (

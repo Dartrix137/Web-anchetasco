@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 
-export type QuoteItemType = "product" | "pack" | "format";
+export type QuoteItemType = "product" | "format";
 
 export interface QuoteItem {
   id: string;

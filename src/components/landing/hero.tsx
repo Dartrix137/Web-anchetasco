@@ -6,6 +6,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { motion } from "framer-motion";
 import { ArrowDown, ChevronLeft, ChevronRight, Sparkle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PRICE_FROM } from "@/lib/catalog-data";
 
 const SLIDES = [
   {
@@ -198,7 +199,7 @@ export function Hero() {
             <span className="text-sm font-bold tracking-wide text-cream sm:text-base">
               Anchetas desde{" "}
               <span className="text-lg font-extrabold text-gold-light sm:text-xl">
-                $22.900
+                {PRICE_FROM}
               </span>
               <span className="ml-1 font-medium text-cream/85">
                 {" "}

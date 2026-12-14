@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, LayoutGrid, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, LayoutGrid } from "lucide-react";
+import { PRICE_FROM } from "@/lib/catalog-data";
 
 const OPTIONS = [
   {
@@ -9,7 +10,7 @@ const OPTIONS = [
     icon: LayoutGrid,
     title: "Seleccionar de las opciones sugeridas",
     description:
-      "Explora nuestro catálogo con combos listos para entregar: cajas, loncheras y maletines desde $22.900.",
+      `Explora nuestro catálogo con combos listos para entregar: cajas y maletines desde ${PRICE_FROM}.`,
     cta: "Ver nuestro catálogo",
     href: "#catalogo",
     accent: "text-gold",
@@ -18,11 +19,11 @@ const OPTIONS = [
   },
   {
     id: "configurador",
-    icon: SlidersHorizontal,
-    title: "Crea tu propia ancheta",
+    icon: BriefcaseBusiness,
+    title: "Elige solo el maletín",
     description:
-      "Elige el contenido de tu regalo y el empaque que más te guste. Tu combo a la medida, paso a paso.",
-    cta: "Armar mi combo",
+      "Maletines funcionales y reutilizables, sin contenido. Escoge el que más te guste y la cantidad que necesitas.",
+    cta: "Ver maletines",
     href: "#configurador",
     accent: "text-gold",
     ring: "hover:border-gold/60",

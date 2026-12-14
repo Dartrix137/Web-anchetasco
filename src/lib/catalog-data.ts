@@ -12,10 +12,6 @@ export const WHATSAPP_NUMBER = "573123888573";
 export const WHATSAPP_FLOAT_MESSAGE =
   "Hola. Vengo de la web de Anchetas y me interesa cotizar una opción con ustedes.";
 
-// Packs especiales (sobre pedido) en el configurador: ocultos por ahora.
-// Los datos siguen en SPECIAL_PACKS; poner en true para volver a mostrarlos.
-export const SHOW_SPECIAL_PACKS = false;
-
 export interface CatalogProduct {
   id: string;
   name: string;
@@ -34,6 +30,8 @@ export interface CatalogProduct {
   };
   /** Agotado: se sigue mostrando en el catálogo, pero no se puede agregar a la cotización. */
   soldOut?: boolean;
+  /** Oculto: no aparece en la web; los datos se conservan por si se vuelve a ofrecer. */
+  hidden?: boolean;
 }
 
 export interface ComboFormat {
@@ -45,72 +43,54 @@ export interface ComboFormat {
   image: string;
   /** Agotado: se muestra en el configurador, pero no se puede elegir. */
   soldOut?: boolean;
-}
-
-export interface PackOption {
-  id: string;
-  name: string;
-  price: number;
-  itemsCount: number;
-  items: string[];
-  image: string;
-  premium?: boolean;
-  special?: {
-    minUnits: number;
-    deadline: string;
-  };
+  /** Oculto: no aparece en la web; los datos se conservan por si se vuelve a ofrecer. */
+  hidden?: boolean;
 }
 
 // ---------- PRODUCTOS (Combos predefinidos) ----------
-export const PRODUCTS: CatalogProduct[] = [
+const ALL_PRODUCTS: CatalogProduct[] = [
   {
     id: "aguinaldo",
-    name: "Aguinaldo",
+    name: "Aguinaldo Fin de Temporada",
     tagline: "Nuestro balance perfecto entre tradición y elegancia.",
-    price: 98900,
+    price: 93200,
     category: "Ejecutivo",
     format: "Maletín Ejecutivo",
     dimensions: "30 × 15 × 44 cm",
     images: ["/products/aguinaldo.png", "/products/aguinaldo_1.png"],
     items: [
       "Vino de Manzana 750 ml",
-      "Galleta Navidad Colombina 130 gr",
-      "Natilla La Gran Zamba 200 gr",
-      "Buñuelo Antioqueño 200 gr",
+      "Galleta Navidad 150 gr",
+      "Natilla Campesina 200 gr",
+      "Buñuelo Campesina 200 gr",
       "Arequipe Alquería 150 gr",
       "Salchicha Viena Rica 150 gr",
       "Torta Envinada 220 gr",
       "Gomas Bon Bon Bum Colombina 40 gr",
-      "Maní Horneado Manitoba 40 gr",
-      "Piazza Deleitte Colombina 30 gr",
-      "Paliqueso × 3 unidades",
+      "Moño Navideño",
     ],
-    itemsCount: 11,
+    itemsCount: 9,
   },
   {
     id: "noche-de-paz",
-    name: "Noche de Paz",
+    name: "Noche de Paz Fin de Temporada",
     tagline: "El más espacioso, para compartir en familia.",
-    price: 88900,
+    price: 75000,
     category: "Deportivo",
     format: "Maletín Deportivo",
     dimensions: "48 × 28 × 24 cm",
     images: ["/products/noche_de_paz.png", "/products/noche_de_paz_1.png"],
     items: [
-      "Vino de Manzana 750 ml",
-      "Galleta Navidad Colombina 130 gr",
-      "Natilla La Gran Zamba 200 gr",
-      "Buñuelo Antioqueño 200 gr",
+      "Vino de Manzana sin licor 750 ml",
+      "Galleta Navidad 150 gr",
+      "Natilla Campesina 200 gr",
+      "Buñuelo Campesina 200 gr",
       "Arequipe Alquería 150 gr",
-      "Salchicha Viena Rica 150 gr",
       "Torta Envinada 220 gr",
-      "Gomas Bon Bon Bum Colombina 40 gr",
+      "Gomas Colombina 40 gr",
       "Maní Horneado Manitoba 50 gr",
-      "Mermelada La Constancia 200 gr",
-      "Paliqueso × 3 unidades",
-      "Piazza Deleitte Colombina 30 gr",
     ],
-    itemsCount: 12,
+    itemsCount: 8,
   },
   {
     id: "estrella",
@@ -134,6 +114,7 @@ export const PRODUCTS: CatalogProduct[] = [
     ],
     itemsCount: 9,
     soldOut: true,
+    hidden: true,
   },
   {
     id: "zagalillos",
@@ -159,33 +140,29 @@ export const PRODUCTS: CatalogProduct[] = [
     ],
     itemsCount: 11,
     soldOut: true,
+    hidden: true,
   },
   {
     id: "noche-buena",
-    name: "Noche Buena",
-    tagline: "Nuestra versión más completa y generosa.",
-    price: 119900,
+    name: "Noche Buena Fin de Temporada",
+    tagline: "Una selección completa y generosa en maletín gerencial.",
+    price: 110200,
     category: "Gerencial",
     format: "Maletín Gerencial",
     dimensions: "29 × 12 × 41 cm",
     images: ["/products/noche_buena.png", "/products/noche_buena_1.png"],
     items: [
       "Vino de Manzana 750 ml",
-      "Galleta Navidad Colombina 130 gr",
-      "Natilla La Gran Zamba 200 gr",
-      "Buñuelo Antioqueño 200 gr",
+      "Galleta Navidad 150 gr",
+      "Natilla Campesina 200 gr",
+      "Buñuelo Campesina 200 gr",
       "Arequipe Alquería 150 gr",
-      "Salchicha Viena Rica 150 gr",
       "Torta Envinada 220 gr",
-      "Gomas Bon Bon Bum Colombina 40 gr",
+      "Gomas Colombina 40 gr",
       "Maní Horneado Manitoba 40 gr",
       "Mermelada La Constancia 200 gr",
-      "Salsa de Tomate La Constancia 120 gr",
-      "Mayonesa La Constancia 120 gr",
-      "Piazza Deleitte Colombina 30 gr",
-      "Paliqueso × 3 unidades",
     ],
-    itemsCount: 14,
+    itemsCount: 9,
   },
   {
     id: "reyes-magos",
@@ -209,25 +186,30 @@ export const PRODUCTS: CatalogProduct[] = [
     ],
     itemsCount: 9,
     soldOut: true,
+    hidden: true,
   },
   {
     id: "natividad",
-    name: "Natividad",
+    name: "Natividad Fin de Temporada",
     tagline: "Experiencia premium con productos importados.",
-    price: 164900,
+    price: 160900,
     category: "Viajero",
     format: "Maletín Viajero + 2 talegas organizadoras",
     dimensions: "30 × 20 × 45 cm",
     images: ["/products/natividad.png", "/products/natividad_1.png"],
     items: [
       "Vino Tinto Importado 750 ml",
-      "Arequipe Alquería 220 gr",
+      "Natilla La Gran Zamba 200 gr",
+      "Buñuelo Antioqueño 200 gr",
+      "Arequipe Alquería 150 gr",
       "Galletas Moments Caramelo y Especias 170 gr",
       "Torta Envinada 220 gr",
-      "Piazza Deleitte Pie de Limón Lata 120 gr",
       "Durazno en Bombilla 280 gr",
+      "Mermelada La Constancia 200 gr",
+      "Maní Horneado Manitoba 50 gr",
+      "Gomas Colombina 40 gr",
     ],
-    itemsCount: 6,
+    itemsCount: 10,
   },
   {
     id: "villancico",
@@ -251,6 +233,7 @@ export const PRODUCTS: CatalogProduct[] = [
     ],
     itemsCount: 9,
     soldOut: true,
+    hidden: true,
   },
   {
     id: "pastorcitos",
@@ -258,7 +241,7 @@ export const PRODUCTS: CatalogProduct[] = [
     tagline: "La esencia de la tradición en caja navideña.",
     price: 32900,
     category: "Caja",
-    format: "Caja Navideña",
+    format: "Caja Navideña Roja",
     dimensions: "Presentación en caja",
     images: ["/products/pastorcitos.png", "/products/pastorcitos_1.png"],
     items: [
@@ -277,9 +260,9 @@ export const PRODUCTS: CatalogProduct[] = [
     id: "alborada",
     name: "Alborada",
     tagline: "Detalle navideño esencial, perfecto para grandes equipos.",
-    price: 22900,
+    price: 18300,
     category: "Caja",
-    format: "Caja Navideña",
+    format: "Caja Navideña Verde",
     dimensions: "Presentación en caja",
     images: ["/products/alborada.png", "/products/alborada_1.png"],
     items: [
@@ -287,14 +270,16 @@ export const PRODUCTS: CatalogProduct[] = [
       "Galleta Navidad Colombina 130 gr",
       "Natilla La Gran Zamba 200 gr",
       "Buñuelo Antioqueño 200 gr",
-      "Arequipe Alquería 150 gr",
     ],
-    itemsCount: 5,
+    itemsCount: 4,
   },
 ];
 
-// ---------- FORMATOS (Arma tu combo) ----------
-export const FORMATS: ComboFormat[] = [
+// Anchetas visibles en la web (sin las marcadas con `hidden`)
+export const PRODUCTS = ALL_PRODUCTS.filter((p) => !p.hidden);
+
+// ---------- MALETINES (Configurador: se venden sin contenido) ----------
+const ALL_FORMATS: ComboFormat[] = [
   {
     id: "urbano",
     name: "Urbano",
@@ -302,11 +287,12 @@ export const FORMATS: ComboFormat[] = [
     dimensions: "33 × 19 × 51 cm",
     description: "Maletín urbano espacioso y versátil para el día a día.",
     image: "/formats/formato_urbano.png",
+    hidden: true,
   },
   {
     id: "ejecutivo",
     name: "Ejecutivo",
-    price: 60900,
+    price: 69900,
     dimensions: "30 × 15 × 44 cm",
     description: "Elegancia sobria para el profesional exigente.",
     image: "/formats/formato_ejecutivo.png",
@@ -314,7 +300,7 @@ export const FORMATS: ComboFormat[] = [
   {
     id: "gerencial",
     name: "Gerencial",
-    price: 72900,
+    price: 81900,
     dimensions: "29 × 12 × 41 cm",
     description: "Acabados premium para niveles directivos.",
     image: "/formats/formato_gerencial.png",
@@ -322,7 +308,7 @@ export const FORMATS: ComboFormat[] = [
   {
     id: "viajero-premium",
     name: "Viajero Premium",
-    price: 93900,
+    price: 114900,
     dimensions: "30 × 20 × 45 cm + 2 talegas",
     description: "El más completo, incluye dos talegas organizadoras.",
     image: "/formats/formato_viajero.png",
@@ -330,7 +316,7 @@ export const FORMATS: ComboFormat[] = [
   {
     id: "deportivo",
     name: "Deportivo",
-    price: 46900,
+    price: 49900,
     dimensions: "48 × 28 × 24 cm",
     description: "Gran capacidad en formato deportivo resistente.",
     image: "/formats/formato_deportivo.png",
@@ -343,6 +329,7 @@ export const FORMATS: ComboFormat[] = [
     description: "Lonchera expandible práctica y compacta.",
     image: "/formats/formato_lonchera.png",
     soldOut: true,
+    hidden: true,
   },
   {
     id: "legacy",
@@ -352,6 +339,7 @@ export const FORMATS: ComboFormat[] = [
     description: "Diseño clásico y atemporal que perdura.",
     image: "/formats/formato_legacy.png",
     soldOut: true,
+    hidden: true,
   },
   {
     id: "caja-navidena",
@@ -360,139 +348,12 @@ export const FORMATS: ComboFormat[] = [
     dimensions: "Presentación en caja",
     description: "Opción económica en caja navideña tradicional.",
     image: "/formats/formato_caja.png",
+    hidden: true,
   },
 ];
 
-// ---------- PACKS (Configurador - Paso 1) ----------
-export const PACKS: PackOption[] = [
-  {
-    id: "pack-1",
-    name: "Pack 1",
-    price: 34000,
-    itemsCount: 9,
-    image: "/packs/pack_1.png",
-    items: [
-      "Vino de Manzana 750 ml",
-      "Galleta Navidad Colombina 130 gr",
-      "Natilla La Gran Zamba 200 gr",
-      "Buñuelo Antioqueño 200 gr",
-      "Arequipe Alquería 150 gr",
-      "Salchicha Viena Rica 150 gr",
-      "Torta Envinada 220 gr",
-      "Gomas Bon Bon Bum 40 gr",
-      "Maní Horneado Manitoba 40 gr",
-    ],
-  },
-  {
-    id: "pack-2",
-    name: "Pack 2",
-    price: 38000,
-    itemsCount: 11,
-    image: "/packs/pack_2.png",
-    items: [
-      "Vino de Manzana 750 ml",
-      "Galleta Navidad Colombina 130 gr",
-      "Natilla La Gran Zamba 200 gr",
-      "Buñuelo Antioqueño 200 gr",
-      "Arequipe Alquería 150 gr",
-      "Salchicha Viena Rica 150 gr",
-      "Torta Envinada 220 gr",
-      "Gomas Bon Bon Bum 40 gr",
-      "Maní Horneado Manitoba 40 gr",
-      "Piazza Deleitte Colombina 30 gr",
-      "Paliqueso × 3 unidades",
-    ],
-  },
-  {
-    id: "pack-3",
-    name: "Pack 3",
-    price: 47000,
-    itemsCount: 14,
-    image: "/packs/pack_3.png",
-    items: [
-      "Vino de Manzana 750 ml",
-      "Galleta Navidad Colombina 130 gr",
-      "Natilla La Gran Zamba 200 gr",
-      "Buñuelo Antioqueño 200 gr",
-      "Arequipe Alquería 150 gr",
-      "Salchicha Viena Rica 150 gr",
-      "Torta Envinada 220 gr",
-      "Gomas Bon Bon Bum 40 gr",
-      "Maní Horneado Manitoba 40 gr",
-      "Mermelada La Constancia 200 gr",
-      "Salsa de Tomate La Constancia 120 gr",
-      "Mayonesa La Constancia 120 gr",
-      "Piazza Deleitte Colombina 30 gr",
-      "Paliqueso × 3 unidades",
-    ],
-  },
-  {
-    id: "pack-premium",
-    name: "Pack Premium",
-    price: 71000,
-    itemsCount: 6,
-    image: "/packs/pack_premium.png",
-    items: [
-      "Vino Tinto Importado 750 ml",
-      "Arequipe Alquería 220 gr",
-      "Galletas Moments Caramelo y Especias 170 gr",
-      "Torta Envinada 220 gr",
-      "Piazza Deleitte Pie de Limón Lata 120 gr",
-      "Durazno en Bombilla 280 gr",
-    ],
-    premium: true,
-  },
-];
-
-// ---------- PACKS ESPECIALES (Configurador - sobre pedido) ----------
-export const SPECIAL_PACKS: PackOption[] = [
-  {
-    id: "pack-consciente",
-    name: "Pack Consciente",
-    price: 81900,
-    itemsCount: 6,
-    image: "/packs/pack_consciente.png",
-    items: [
-      "Vino Tinto Importado 750 ml",
-      "Mantequilla de Maní 100% Manitoba 200 gr",
-      "Galletas Colombina 100% Yogurt Griego y Açaí",
-      "Galletas Gluten Free Colombina 100%",
-      "Mentas Zero con Stevia 100% Colombina",
-      "Mix Cacao de Origen y Pretzels Manitoba",
-    ],
-    special: { minUnits: 100, deadline: "15 de noviembre de 2026" },
-  },
-  {
-    id: "pack-amazon",
-    name: "Pack Amazon",
-    price: 94900,
-    itemsCount: 5,
-    image: "/packs/pack_amazon.png",
-    items: [
-      "Six Pack Cerveza Heineken Lata 310 ml",
-      "Maní Limón Pimienta Manitoba 160 gr",
-      "Salsa Sweet Chili Amazon 355 ml",
-      "Salsa Mayochipotle Amazon 360 ml",
-      "Cookies Navidad Premium Tarro 200 gr",
-    ],
-    special: { minUnits: 100, deadline: "15 de noviembre de 2026" },
-  },
-  {
-    id: "pack-selecto",
-    name: "Pack Selecto",
-    price: 119900,
-    itemsCount: 5,
-    image: "/packs/pack_selecto.png",
-    items: [
-      "J.P. Chenet Ice Blanco 200 ml",
-      "Chocolate Moments Premium Caja 90 gr",
-      "Queso Holandés Bloque Alpina 220 gr",
-      "Arequipe Alpina 220 gr",
-      "Café Buendía Tostión Media 340 gr",
-    ],
-    special: { minUnits: 100, deadline: "15 de noviembre de 2026" },
-  },
-];
+// Maletines visibles en la web (sin los marcados con `hidden`)
+export const FORMATS = ALL_FORMATS.filter((f) => !f.hidden);
 
 // ---------- CONTACTO / EMPRESA ----------
 export const COMPANY = {
@@ -562,13 +423,15 @@ export function priceWithIVA(price: number): number {
   return Math.round(price * (1 + IVA_RATE));
 }
 
-// Rangos amigables por presupuesto por regalo: cada uno devuelve 2–3 combos
+/** Precio de la ancheta visible más económica, para los textos "desde $…" (sin espacio tras el $). */
+export const PRICE_FROM = formatCOP(Math.min(...PRODUCTS.map((p) => p.price))).replace(/\s/g, "");
+
+// Rangos amigables por presupuesto por regalo: cada uno devuelve 2 combos
 export const PRICE_RANGES = [
   { id: "all", label: "Ver todas las anchetas", min: 0, max: Infinity },
   { id: "b1", label: "Hasta $35.000", min: 0, max: 35000 },
-  { id: "b2", label: "$35.000 – $75.000", min: 35000, max: 75000 },
-  { id: "b3", label: "$75.000 – $100.000", min: 75000, max: 100000 },
-  { id: "b4", label: "Más de $100.000", min: 100000, max: Infinity },
+  { id: "b2", label: "$35.000 – $100.000", min: 35000, max: 100000 },
+  { id: "b3", label: "Más de $100.000", min: 100000, max: Infinity },
 ] as const;
 
 // Ciudades sugeridas para el campo «Ciudades de entrega» (multi-select)
@@ -592,5 +455,3 @@ export const CITY_SUGGESTIONS = [
   "Montería",
   "Villavicencio",
 ];
-
-export const CATEGORIES = ["Todos", "Ejecutivo", "Deportivo", "Legacy", "Lonchera", "Gerencial", "Urbano", "Viajero", "Nacional", "Caja"];

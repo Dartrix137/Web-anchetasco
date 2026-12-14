@@ -113,14 +113,14 @@ export function Catalog() {
           </div>
         )}
 
-        {/* CTA al configurador */}
+        {/* CTA a la sección de maletines */}
         <div className="mt-10 text-center">
           <a
             href="#configurador"
             className="group inline-flex items-center gap-2 rounded-full border border-forest/20 bg-white px-6 py-3 text-sm font-bold text-forest shadow-sm transition-all hover:border-gold/60 hover:text-gold-deep hover:shadow-md"
           >
-            ¿Prefieres elegir tú el contenido y el maletín?
-            <span className="text-gold-deep">Crea tu propia ancheta</span>
+            ¿Solo necesitas el maletín?
+            <span className="text-gold-deep">Elige tu maletín</span>
             <ArrowRight
               className="h-4 w-4 transition-transform group-hover:translate-x-1"
               aria-hidden

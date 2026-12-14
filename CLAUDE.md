@@ -7,7 +7,7 @@ Guía para trabajar en este repositorio.
 Landing page de **Ancheta & Co.** (Detalles Corporativos, Cali, Colombia): anchetas navideñas corporativas (temporada Navidad 2026) entregadas en maletines/morrales reutilizables. Es una sola página con:
 
 - Hero en carrusel, catálogo de productos (anchetas) con filtros, modal de detalle y comparador.
-- Configurador "Crea tu ancheta" (formatos de maletín + packs, precios con IVA 19 %).
+- Sección "Elige tu maletín" (`#configurador`, `configurator.tsx`): venta del maletín solo, sin contenido. Los packs se eliminaron.
 - Carrito de cotización (barra flotante) y formulario de cotización que **abre WhatsApp** con el mensaje armado (`wa.me`). **No hay base de datos propia**: el estado vive en el navegador (zustand) y la cotización se envía por WhatsApp. Solo la **atribución** de cada cotización (código `COT-`, UTMs, IDs publicitarios) se reenvía desde el servidor a un Worker de Cloudflare con D1 (ver `docs/tracking-cotizaciones.md`).
 - Secciones de proveedores/marcas, cierre, ubicación y footer.
 - Página aparte `/politica-de-datos` (política de tratamiento de datos). Header y footer se reutilizan ahí, por eso sus enlaces son `/#seccion` y no `#seccion`.
@@ -49,7 +49,7 @@ src/
     ui/                  # Componentes shadcn/ui generados (no editar salvo necesidad)
   hooks/                 # use-mobile, use-toast (shadcn)
   lib/
-    catalog-data.ts      # FUENTE DE DATOS: productos, formatos, packs, precios, WhatsApp, empresa, ciudades
+    catalog-data.ts      # FUENTE DE DATOS: productos, maletines, precios, WhatsApp, empresa, ciudades
     quote-store.ts       # Store zustand del carrito/comparador
     attribution.ts       # Código COT-, captura de UTMs/click IDs, evento quote_whatsapp_open
     utils.ts             # cn()
@@ -63,7 +63,7 @@ upload/                  # Solo local, fuera de git: originales subidos a z.ai (
 
 Al reemplazar una imagen en `public/` manteniendo el mismo nombre, borrar `.next/dev/cache/images` y reiniciar el dev server: el optimizador de Next cachea las variantes y seguiría mostrando la vieja (ver `docs/worklog-zai.md`).
 
-Los textos, precios, teléfonos, número de WhatsApp y productos se cambian en `src/lib/catalog-data.ts`. El mensaje de WhatsApp se arma en `buildWhatsAppMessage` dentro de `src/components/landing/quote-form.tsx`.
+Los textos, precios, teléfonos, número de WhatsApp y productos se cambian en `src/lib/catalog-data.ts`. Para ocultar una ancheta o un maletín sin borrar sus datos: `hidden: true` (`soldOut: true` lo deja visible como agotado). Los textos "desde $…" salen de `PRICE_FROM` (la ancheta visible más barata). El mensaje de WhatsApp se arma en `buildWhatsAppMessage` dentro de `src/components/landing/quote-form.tsx`.
 
 Logo y favicon:
 - `public/logo_brand.png` (3651×1545, ≈2,36:1) es el logo de Ancheta & Co. en el header (caja 132×56). En el footer, el recuadro de logos corporativos muestra `public/brands/Logo-Nativity-World.webp` (252×75, caja 148×44) y `public/brands/pesebre-logo-96.webp` (96×96 generado con sharp desde `Pesebre-logo.webp`, con `unoptimized`: la variante w=96 del optimizador se colgaba en producción). Si cambia la proporción de un logo, ajustar su caja para que la imagen la llene (usan `fill` + `object-contain`).

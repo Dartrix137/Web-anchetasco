@@ -8,7 +8,7 @@ import { useQuoteStore } from "@/lib/quote-store";
 
 const NAV_LINKS = [
   { href: "/#catalogo", label: "Catálogo" },
-  { href: "/#configurador", label: "Crea tu ancheta" },
+  { href: "/#configurador", label: "Maletines" },
   { href: "/#cotizar", label: "Cotizar" },
   { href: "/#proveedores", label: "Proveedores" },
   { href: "/#ubicacion", label: "Ubicación" },

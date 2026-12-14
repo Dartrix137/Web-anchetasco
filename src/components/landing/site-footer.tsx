@@ -8,7 +8,7 @@ import { CookieSettingsButton } from "@/components/landing/cookie-consent";
 const FOOTER_LINKS = [
   { href: "/#por-que-nosotros", label: "Beneficios" },
   { href: "/#catalogo", label: "Catálogo" },
-  { href: "/#configurador", label: "Crea tu ancheta" },
+  { href: "/#configurador", label: "Maletines" },
   { href: "/#cotizar", label: "Cotizar" },
   { href: "/#proveedores", label: "Proveedores" },
   { href: "/#ubicacion", label: "Ubicación" },
