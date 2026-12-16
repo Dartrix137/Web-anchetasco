@@ -64,12 +64,11 @@ const ALL_PRODUCTS: CatalogProduct[] = [
       "Natilla La Campesina 200 gr",
       "Buñuelo La Campesina 200 gr",
       "Arequipe Alquería 150 gr",
-      "Salchicha Viena Rica 150 gr",
       "Torta Envinada 220 gr",
       "Gomas Bon Bon Bum Colombina 40 gr",
       "Moño Navideño",
     ],
-    itemsCount: 9,
+    itemsCount: 8,
   },
   {
     id: "noche-de-paz",
