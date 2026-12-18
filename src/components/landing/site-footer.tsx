@@ -112,8 +112,8 @@ export function SiteFooter() {
               Contacto
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-cream/70">
-              <li>Of. Principal: Av 6A Bis #35N-100, Of. 413</li>
-              <li>Chipichape, Cali — Valle</li>
+              <li>Punto de venta: Av 6 Norte # 28N-41</li>
+              <li>Santa Mónica, Cali — Valle</li>
               <li>
                 <a
                   href={`https://wa.me/${COMPANY.whatsappIntl}`}

@@ -388,12 +388,15 @@ export const COMPANY = {
     { name: "Carolina Gómez Ocampo", phone: "+57 301 557 1556" },
     { name: "Isabel Cristina García Corrales", phone: "+57 318 649 5108" },
   ],
+  // `hidden: true` la oculta de la web sin borrar el dato
   locations: [
     {
+      // Oculta: es solo administrativa y los clientes llegaban allá a comprar
       title: "Oficina Principal",
       address: "Av 6A Bis # 35N-100, Oficina 413",
       detail: "Ed. Centro Empresarial Chipichape, Cali - Valle",
       phone: "+57 305 284 1207",
+      hidden: true,
     },
     {
       title: "Punto de Venta",

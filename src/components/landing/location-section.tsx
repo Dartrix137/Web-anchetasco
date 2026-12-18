@@ -33,7 +33,7 @@ export function LocationSection() {
             Ubicación y contactos
           </h2>
           <p className="mt-4 text-base text-muted-foreground">
-            Visítanos en nuestros puntos de atención en Cali o escríbenos por WhatsApp.
+            Visítanos en nuestro punto de venta en Cali o escríbenos por WhatsApp.
           </p>
         </motion.div>
 
@@ -102,7 +102,7 @@ export function LocationSection() {
             transition={{ duration: 0.55, delay: 0.12 }}
             className="flex flex-col gap-5"
           >
-            {COMPANY.locations.map((loc) => (
+            {COMPANY.locations.filter((loc) => !loc.hidden).map((loc) => (
               <article
                 key={loc.title}
                 className="rounded-2xl border border-forest/10 bg-white p-6 shadow-sm transition-all hover:border-gold/50 hover:shadow-lg"
